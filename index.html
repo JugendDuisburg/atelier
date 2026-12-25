@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><base target="_top"><title>Jugendraum Atelier</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#17324D">
+<style>
+:root{--dunkel:#17324D;--petrol:#2E6171;--akzent:#F2A33A;--heute:#FFD966;--rot:#D93025;--text:#1F2933;--leise:#5B6874;--linie:#D5DCE2;--hell:#E8EFF2;--karte:#F6F8FA;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font:14px/1.4 Inter,"Segoe UI",Roboto,system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+header{background:var(--dunkel);color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+h1{font-size:21px;margin:0;font-weight:700}
+.reiter{display:flex;gap:4px}
+.reiter button{background:none;border:0;color:#C9D6E0;padding:8px 14px;border-radius:8px;font-weight:600}
+.reiter button[aria-selected=true]{background:#fff;color:var(--dunkel)}
+.rechts{margin-left:auto;display:flex;gap:14px;align-items:center}
+.rechts button,.rechts a{background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+main{padding:16px 20px 48px;max-width:1500px;margin:0 auto}
+.leiste{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.leiste h2{font-size:20px;margin:0 10px 0 4px;min-width:185px}
+.knopf{border:1px solid var(--linie);background:#fff;border-radius:8px;padding:7px 13px;font-weight:600}
+.knopf:hover{background:var(--hell)}
+.knopf:disabled{opacity:.4;cursor:default}
+.hinweis{color:var(--leise);margin-left:auto}
+.woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-bottom:12px}
+.tag{display:flex;flex-direction:column;background:var(--karte);min-height:142px;min-width:0}
+.tag.fremd{background:#ECEFF2}
+.tag h3{margin:0;background:var(--dunkel);color:#fff;font-size:13px;padding:6px 9px;font-weight:600}
+.tag.fremd h3{visibility:hidden}
+.tag.heute h3{background:var(--heute);color:var(--text)}
+.termin{display:block;width:100%;text-align:left;border:0;border-bottom:3px solid #fff;padding:6px 9px;background:#EDF1F4;overflow-wrap:anywhere}
+.termin b{font-weight:600;font-variant-numeric:tabular-nums}
+.termin span{display:block}
+.termin:hover{filter:brightness(.95)}
+.termin.konflikt{background:var(--rot)!important;color:#fff}
+.frei{flex:1;min-height:44px;border:2px solid transparent;background:none;color:var(--petrol);text-align:left;padding:6px 7px;font-weight:600}
+.frei i{font-style:normal;opacity:0}
+.frei:hover,.frei:focus-visible{border-color:var(--petrol);background:#fff;border-style:dashed}
+.frei:hover i,.frei:focus-visible i{opacity:1}
+.leer .frei i.f{opacity:1;color:var(--leise);font-weight:400}
+.leer .frei:hover i.f{display:none}
+.kacheln{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:26px}
+.kachel{padding:14px 16px;background:var(--hell);border-radius:10px;min-height:104px}
+.kachel h3{margin:0 0 4px;font-size:13px;font-weight:600}
+.kachel p{margin:0;font-size:19px;font-weight:700;line-height:1.3}
+.kachel small{font-size:14px;font-weight:400;display:block}
+.k1{background:var(--petrol);color:#fff}.k2{background:var(--akzent)}.k4.warn{background:var(--rot);color:#fff}
+.bereich h2{font-size:18px;margin:0 0 4px}.bereich{margin-bottom:28px}.bereich>p{margin:0 0 10px;color:var(--leise)}
+.scroll{overflow-x:auto}
+table{border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
+th{font-weight:600;font-size:12px;text-align:center;padding:4px 0}
+tbody th{text-align:left;white-space:nowrap;padding-right:12px;font-size:13px}
+td{padding:0}
+td button{display:block;width:30px;height:28px;border:1px solid var(--linie);background:#fff;font-size:12px;border-radius:4px;padding:0}
+td button.h{box-shadow:0 0 0 2px var(--akzent)}
+.balken{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.balken h3{font-size:15px;margin:0 0 8px}
+.zeile{display:grid;grid-template-columns:120px 1fr 62px;gap:10px;align-items:center;margin-bottom:6px}
+.zeile div{height:18px;background:var(--petrol);border-radius:0 4px 4px 0;min-width:2px}
+.zeile span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:14px;padding:22px 24px;width:min(480px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;color:var(--text);box-shadow:0 18px 60px #0b1c2c55}
+dialog::backdrop{background:#0b1c2c80}
+dialog h2{margin:0 0 4px;font-size:20px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--leise)}
+input,select{width:100%;padding:9px 10px;border:1px solid #9FAEBA;border-radius:8px;background:#fff}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.belegt{background:var(--hell);border-radius:8px;padding:10px 12px;margin-top:12px}
+.belegt ul{margin:4px 0 0;padding:0;list-style:none}
+.frage{margin-top:8px;color:var(--leise)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{border:1px solid var(--petrol);background:#fff;color:var(--petrol);border-radius:99px;padding:4px 11px;font-weight:600}
+.aktionen{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.haupt{background:var(--dunkel);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:600;flex:1}
+.haupt:disabled{opacity:.55;cursor:default}
+.weg{color:#B3261E}
+.meldung{margin:12px 0 0;white-space:pre-line}.meldung:empty{display:none}
+.fehler{color:#B3261E;font-weight:600}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:14px 0}dt{color:var(--leise)}dd{margin:0;overflow-wrap:anywhere}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--dunkel);color:#fff;padding:12px 18px;border-radius:10px;white-space:pre-line;max-width:calc(100vw - 32px);box-shadow:0 8px 30px #0b1c2c55}
+[hidden]{display:none!important}
+@media(max-width:820px){
+ header{padding:12px 14px}main{padding:12px 12px 48px}.hinweis{display:none}
+ .woche{grid-template-columns:1fr;gap:6px;margin-bottom:6px}.tag{min-height:0}.tag.fremd{display:none}.frei{min-height:46px}.frei i{opacity:1}.leer .frei i.f{display:none}
+ .kacheln{grid-template-columns:1fr 1fr}.balken{grid-template-columns:1fr}.leiste h2{min-width:0;flex:1 0 100%;order:-1;margin:0}
+}
+@media(max-width:460px){.kacheln{grid-template-columns:1fr}.kachel{min-height:0}.zeile{grid-template-columns:96px 1fr 58px}}
+</style></head><body>
+<header><h1>Jugendraum Atelier</h1>
+<div class="reiter" role="tablist"><button role="tab" id="t1" aria-controls="kal" aria-selected="true">Kalender</button><button role="tab" id="t2" aria-controls="aus" aria-selected="false">Auslastung</button></div>
+<div class="rechts"><a id="bilder" target="_blank" rel="noopener" hidden>Bilder hochladen</a><button id="konto">Anmelden</button></div></header>
+<main><p id="laden" role="status">Kalender wird geladen …</p>
+<section id="kal" role="tabpanel" aria-labelledby="t1" hidden><div class="leiste"><button class="knopf" id="zur" aria-label="Voriger Monat">‹</button><button class="knopf" id="vor" aria-label="Nächster Monat">›</button><h2 id="monat"></h2><button class="knopf" id="heute">Heute</button><span class="hinweis">Zum Reservieren auf eine freie Fläche klicken</span></div><div id="wochen"></div></section>
+<section id="aus" role="tabpanel" aria-labelledby="t2" hidden><div class="kacheln" id="kacheln"></div>
+<div class="bereich"><h2>Belegte Stunden pro Tag</h2><p>Weiß ist frei, je dunkler desto voller. Ein Klick öffnet den Tag im Kalender.</p><div class="scroll"><table id="karte"></table></div></div>
+<div class="bereich"><div class="leiste"><button class="knopf" id="szur" aria-label="Voriger Monat">‹</button><button class="knopf" id="svor" aria-label="Nächster Monat">›</button><h2 id="smonat"></h2></div><div class="balken"><div><h3>Stunden nach Aktivität</h3><div id="akt"></div></div><div><h3>Stunden nach Wochentag</h3><div id="wt"></div></div></div></div></section></main>
+<dialog id="form" aria-labelledby="ftitel"><form method="dialog" id="f"><h2 id="ftitel"></h2>
+<label for="d">Datum</label><input type="date" id="d" required>
+<div class="belegt" id="info" aria-live="polite"></div>
+<div class="zwei"><div><label for="von">Von</label><input type="time" id="von" required></div><div><label for="bis">Bis</label><input type="time" id="bis" required></div></div>
+<label for="wer">Verantwortlich</label><input id="wer" maxlength="80" required autocomplete="off">
+<label for="twahl">Thema / Aktivität</label><select id="twahl" required></select><input id="thema" maxlength="200" aria-label="Eigenes Thema" placeholder="Eigenes Thema eingeben" autocomplete="off" style="margin-top:8px" hidden>
+<div class="zwei"><div><label for="anzahl">Teilnehmer <small>optional</small></label><input id="anzahl" maxlength="20"></div><div id="wbox"><label for="wdh">Wöchentlich bis <small>optional</small></label><input type="date" id="wdh"></div></div>
+<label for="notiz">Notiz <small>optional</small></label><input id="notiz" maxlength="300">
+<p class="meldung fehler" id="ferr" role="alert"></p>
+<div class="aktionen"><button type="submit" class="haupt" id="ok"></button><button type="button" class="knopf weg" id="weg">Löschen</button><button type="button" class="knopf" data-zu>Abbrechen</button></div></form></dialog>
+<dialog id="login" aria-labelledby="ltitel"><form method="dialog" id="l"><h2 id="ltitel">Anmelden</h2><p>Nur Befugte dürfen reservieren. Ansehen kann jeder.</p><label for="code">Zugangscode</label><input type="password" id="code" required autocomplete="current-password"><p class="meldung fehler" id="lerr" role="alert"></p><div class="aktionen"><button type="submit" class="haupt" id="lok">Anmelden</button><button type="button" class="knopf" data-zu>Abbrechen</button></div></form></dialog>
+<dialog id="detail" aria-labelledby="dtitel"><h2 id="dtitel"></h2><dl id="dl"></dl><div class="aktionen"><button type="button" class="knopf" data-zu>Schließen</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+var $=function(i){return document.getElementById(i)},MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],WT=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+var THEMEN=['Jugendtreff','Lese AG','Fight AG','Musik AG','Koch AG','Lern AG','Bölge Abla','Kreativ AG','Fußball AG'],BLOCK=180;
+var KAT=[['Bölge Abla','#F3E3C3',/bölge/i],['Meeting','#DCE6F5',/meeting|seminar|workshop/i],['Koch AG','#FCE4CF',/koch|lahmacun/i],['Musik und Kreativ','#E9DDF3',/musik|müzik|kreativ|kreaitv/i],['Lese und Lern AG','#DDEFD9',/lese|lern/i],['Sport','#F8D9D9',/fight|box|ufc|mma|sport|fu(ß|ss)ball/i],['Spiele','#FFF0C2',/spiel|türkei|turnier|schach/i],['Jugendtreff','#D6EEEE',/jugendtreff|treff/i]];
+var S={token:'',daten:null,jeTag:{},monat:'',smonat:'',alt:null,danach:null};
+try{S.token=localStorage.getItem('atelier')||''}catch(e){}
+function merke(t){S.token=t;try{t?localStorage.setItem('atelier',t):localStorage.removeItem('atelier')}catch(e){}}
+var API='https://script.google.com/macros/s/AKfycbws_NAU22yMBzKOgsGMln6zKcol-FqXlf9XPNCMmHA_KIQ3uQS7uBlLd8agYu77aLVswA/exec';
+function ruf(fn,args,ok,err){
+ if(!window.google||!google.script){var weg='Keine Verbindung. Bitte Seite neu laden und prüfen, ob der Termin gespeichert ist.';
+  fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify([fn,args])}).then(function(r){return r.json()}).then(function(a){return a},function(){return {e:weg}}).then(function(a){'e' in a?err(a.e):ok(a.v)});return}
+ var r=google.script.run.withSuccessHandler(ok).withFailureHandler(function(e){err(e&&e.message?e.message.replace(/^(Error|Exception): /,''):'Keine Verbindung. Bitte erneut versuchen.')});r[fn].apply(r,args)}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function dat(iso){var p=iso.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])}
+function z2(n){return ('0'+n).slice(-2)}
+function iso(d){return d.getFullYear()+'-'+z2(d.getMonth()+1)+'-'+z2(d.getDate())}
+function plus(i,n){var d=dat(i);d.setDate(d.getDate()+n);return iso(d)}
+function wtag(i){return (dat(i).getDay()+6)%7}
+function kurz(i){return i.slice(8)+'.'+i.slice(5,7)+'.'}
+function min(t){return t?+t.slice(0,2)*60+ +t.slice(3):null}
+function uhr(m){return z2(Math.floor(m/60))+':'+z2(m%60)}
+function mtitel(m){return MON[+m.slice(5)-1]+' '+m.slice(0,4)}
+function mplus(m,n){var d=dat(m+'-01');d.setMonth(d.getMonth()+n);return iso(d).slice(0,7)}
+function spanne(t){var a=min(t.von),b=min(t.bis);if(a===null||b===null)return null;var o=Math.round(Date.UTC(+t.d.slice(0,4),+t.d.slice(5,7)-1,+t.d.slice(8))/6e4);return [o+a,o+b+(b<=a?1440:0)]}
+function kreuzt(x,y){var a=spanne(x),b=spanne(y);return a&&b&&a[0]<b[1]&&b[0]<a[1]}
+function zeit(t){return t.von?t.von+(t.bis?'–'+t.bis:''):'ohne Uhrzeit'}
+function kat(t){for(var i=0;i<KAT.length;i++)if(KAT[i][2].test(t.thema))return KAT[i];return ['Sonstiges','#EDF1F4']}
+function stunden(l){var s=l.map(spanne).filter(Boolean).sort(function(a,b){return a[0]-b[0]}),sum=0,e=-1;s.forEach(function(x){var a=Math.max(x[0],e);if(x[1]>a){sum+=x[1]-a;e=x[1]}});return sum/60}
+function nah(t){var l=[];[-1,0,1].forEach(function(n){l=l.concat(S.jeTag[plus(t.d,n)]||[])});return l}
+function std(n){return n.toLocaleString('de-DE',{maximumFractionDigits:1})+' Std.'}
+function toast(t){$('toast').textContent=t;$('toast').hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){$('toast').hidden=true},7000)}
+
+function laden(cb){ruf('webDaten',[S.token],function(r){S.daten=r;if(!r.darf)merke('');S.jeTag={};r.termine.forEach(function(t){(S.jeTag[t.d]=S.jeTag[t.d]||[]).push(t)});
+ r.termine.forEach(function(t){t.konflikt=nah(t).some(function(x){return x!==t&&kreuzt(x,t)})});
+ if(!S.monat){var h=r.heute<r.start?r.start:r.heute>r.ende?r.ende:r.heute;S.monat=S.smonat=h.slice(0,7)}
+ $('konto').textContent=r.darf?'Abmelden':'Anmelden';$('bilder').hidden=!r.bilder;if(r.bilder)$('bilder').href=r.bilder;
+ $('laden').hidden=true;zeige();kalender();auslastung();if(cb)cb();else if(innerWidth<=820&&!laden.x){laden.x=1;var h0=$('tag-'+r.heute);if(h0)h0.scrollIntoView()}},function(m){$('laden').hidden=false;$('laden').textContent='Der Kalender konnte nicht geladen werden: '+m})}
+function zeige(){var k=$('t1').getAttribute('aria-selected')==='true';$('kal').hidden=!k;$('aus').hidden=k}
+function reiter(n){$('t1').setAttribute('aria-selected',n===1);$('t2').setAttribute('aria-selected',n===2);if(S.daten)zeige()}
+
+function kalender(){var D=S.daten,m=S.monat,w=$('wochen');w.textContent='';$('monat').textContent=mtitel(m);$('zur').disabled=m<=D.start.slice(0,7);$('vor').disabled=m>=D.ende.slice(0,7);
+ for(var mo=plus(m+'-01',-wtag(m+'-01'));mo.slice(0,7)<=m;mo=plus(mo,7)){var r=el('div','woche');for(var i=0;i<7;i++)r.append(tag(plus(mo,i),m));w.append(r)}}
+function tag(d,m){var D=S.daten,drin=d.slice(0,7)===m&&d>=D.start&&d<=D.ende,t=el('div','tag'+(drin?'':' fremd')+(d===D.heute?' heute':''));t.append(el('h3','',WT[wtag(d)]+' '+kurz(d)));if(!drin)return t;t.id='tag-'+d;
+ var l=S.jeTag[d]||[];if(!l.length&&d>=D.heute)t.classList.add('leer');
+ l.forEach(function(x){var b=el('button','termin'+(x.konflikt?' konflikt':''));b.style.background=kat(x)[1];b.append(el('b','',(x.konflikt?'⚠ ':'')+zeit(x)),el('span','',([x.thema,x.wer].filter(Boolean).join(' · ')||'Reserviert').replace(/\//g,'/\u200b')));b.onclick=function(){D.darf?formular(d,x):details(x)};t.append(b)});
+ var f=el('button','frei');f.setAttribute('aria-label',WT[wtag(d)]+' '+kurz(d)+' reservieren');f.append(el('i','f',t.classList.contains('leer')?'frei ':''),el('i','','+ Reservieren'));f.onclick=function(){formular(d,null)};t.append(f);return t}
+
+function details(x){$('dtitel').textContent=x.thema||'Reserviert';$('dl').textContent='';[['Datum',WT[wtag(x.d)]+', '+kurz(x.d)+x.d.slice(0,4)],['Uhrzeit',zeit(x)],['Verantwortlich',x.wer],['Teilnehmer',x.anzahl],['Notiz',x.notiz],['Hinweis',x.konflikt?'Überschneidet sich mit einem anderen Termin':'']].forEach(function(p){if(p[1])$('dl').append(el('dt','',p[0]),el('dd','',p[1]))});$('detail').showModal()}
+function anmelden(danach){S.danach=danach||null;$('code').value='';$('lerr').textContent='';$('login').showModal()}
+function formular(d,x){if(!S.daten.darf)return anmelden(function(){formular(d,x)});
+ S.alt=x;$('ftitel').textContent=x?'Reservierung ändern':'Neue Reservierung';$('ok').textContent=x?'Änderung speichern':'Reservieren';$('weg').hidden=!x;$('weg').textContent='Löschen';$('wbox').hidden=!!x;$('ferr').textContent='';$('ok').disabled=$('weg').disabled=false;
+ $('d').min=$('wdh').min=S.daten.start;$('d').max=$('wdh').max=S.daten.ende;$('d').value=d;$('wdh').value='';['von','bis','wer','thema','anzahl','notiz'].forEach(function(k){$(k).value=x?x[k]||'':''});themaSetzen(x?x.thema||'':'');info();$('form').showModal();if(!x)$('von').focus()}
+function themaSetzen(t){var i=THEMEN.map(function(k){return k.toLowerCase()}).indexOf(t.trim().toLowerCase());$('twahl').value=!t?'':i>=0?THEMEN[i]:'*';if(i>=0)$('thema').value=THEMEN[i];eigenes()}
+function ende(m){return m>=1440?'23:59':uhr(m)}
+function eigenes(){var e=$('twahl').value==='*';$('thema').hidden=!e;$('thema').required=e}
+function eingabe(){var o={};['d','von','bis','wer','thema','anzahl','notiz'].forEach(function(k){o[k]=$(k).value});return o}
+function info(){var b=$('info'),o=eingabe();b.textContent='';if(!S.jeTag||!o.d)return;
+ var alle=nah(o).filter(function(x){return x!==S.alt}),l=alle.filter(function(x){return x.d===o.d});
+ if(l.length){b.append(el('strong','','Schon belegt'));var u=el('ul');l.forEach(function(x){u.append(el('li','',zeit(x)+'  '+[x.thema,x.wer].filter(Boolean).join(' · ')))});b.append(u)}else b.append(el('strong','','Der ganze Tag ist frei.'));
+ var o0=spanne({d:o.d,von:'00:00',bis:'00:00'})[0],p=540,c=el('div','chips');
+ alle.map(spanne).filter(Boolean).map(function(s){return [s[0]-o0,s[1]-o0]}).filter(function(s){return s[1]>540&&s[0]<1440}).sort(function(a,b){return a[0]-b[0]}).concat([[1440,1440]]).forEach(function(s){for(var a0=p;a0+BLOCK<=s[0];a0+=BLOCK)(function(a){var k=el('button','',uhr(a)+'–'+uhr(a+BLOCK));k.type='button';k.onclick=function(){$('von').value=uhr(a);$('bis').value=ende(a+BLOCK);pruefe()};c.append(k)})(a0);p=Math.max(p,s[1])});
+ if(c.children.length)b.append(el('div','frage','Freie Zeiten (3 Std.) zum Antippen:'),c);pruefe()}
+function pruefe(){var o=eingabe(),k=nah(o).filter(function(x){return x!==S.alt&&kreuzt(x,o)})[0];$('ferr').textContent=k?'Zu dieser Zeit ist schon belegt: '+(k.d!==o.d?kurz(k.d)+' ':'')+zeit(k)+' '+(k.thema||k.wer||''):'';return !k}
+function rein(x){return x?{d:x.d,von:x.von,bis:x.bis,wer:x.wer,thema:x.thema,anzahl:x.anzahl,notiz:x.notiz}:null}
+function ffehler(m){$('ok').disabled=$('weg').disabled=false;if(m.indexOf('ANMELDEN')>-1){merke('');S.daten.darf=false;$('form').close();anmelden();$('lerr').textContent='Deine Anmeldung ist abgelaufen.'}else $('ferr').textContent=m}
+$('f').onsubmit=function(ev){ev.preventDefault();var o=eingabe();if(o.von===o.bis){$('ferr').textContent='Bis muss nach Von liegen.';return}if(!$('wdh').value&&!pruefe())return;$('ok').disabled=$('weg').disabled=true;$('ok').textContent='Wird gespeichert …';
+ var fertig=function(){$('ok').textContent=S.alt?'Änderung speichern':'Reservieren'};
+ ruf('webSpeichern',[S.token,o,rein(S.alt),S.alt?'':$('wdh').value],function(r){fertig();if(!r.ok.length){ffehler('Nicht eingetragen. Schon belegt:\n'+r.belegt.join('\n'));return}$('form').close();S.monat=r.ok[0].slice(0,7);laden(function(){toast((S.alt?'Änderung gespeichert.':r.ok.length===1?'Reserviert für '+kurz(r.ok[0]):r.ok.length+' Termine reserviert.')+(r.belegt.length?'\nAusgelassen, weil belegt:\n'+r.belegt.slice(0,6).join('\n')+(r.belegt.length>6?'\n+ '+(r.belegt.length-6)+' weitere':''):''))})},function(m){fertig();ffehler(m)})};
+$('weg').onclick=function(){if($('weg').textContent==='Löschen'){$('weg').textContent='Wirklich löschen?';return}$('ok').disabled=$('weg').disabled=true;ruf('webLoeschen',[S.token,rein(S.alt)],function(){$('form').close();laden(function(){toast('Reservierung gelöscht.')})},ffehler)};
+$('l').onsubmit=function(ev){ev.preventDefault();$('lok').disabled=true;$('lerr').textContent='';ruf('webAnmelden',[$('code').value],function(t){merke(t);laden(function(){$('lok').disabled=false;$('login').close();var d=S.danach;S.danach=null;if(d)d()})},function(m){$('lok').disabled=false;$('lerr').textContent=m})};
+$('konto').onclick=function(){if(S.daten&&S.daten.darf){merke('');laden()}else anmelden()};
+$('d').onchange=info;$('bis').onchange=pruefe;$('von').onchange=function(){var a=min($('von').value);if(a!==null&&!$('bis').value)$('bis').value=ende(a+BLOCK);pruefe()};
+[['','Bitte wählen …']].concat(THEMEN.map(function(t){return [t,t]}),[['*','Anderes Thema …']]).forEach(function(o){var e=el('option','',o[1]);e.value=o[0];$('twahl').append(e)});
+$('twahl').onchange=function(){$('thema').value=$('twahl').value==='*'?'':$('twahl').value;eigenes();if(!$('thema').hidden)$('thema').focus()};
+document.querySelectorAll('[data-zu]').forEach(function(b){b.onclick=function(){b.closest('dialog').close()}});
+$('t1').onclick=function(){reiter(1)};$('t2').onclick=function(){reiter(2)};
+$('zur').onclick=function(){S.monat=mplus(S.monat,-1);kalender()};$('vor').onclick=function(){S.monat=mplus(S.monat,1);kalender()};
+$('szur').onclick=function(){S.smonat=mplus(S.smonat,-1);statistik()};$('svor').onclick=function(){S.smonat=mplus(S.smonat,1);statistik()};
+function springe(d){S.monat=d.slice(0,7);reiter(1);kalender();var t=$('tag-'+d);if(t)t.scrollIntoView({block:'center'})}
+$('heute').onclick=function(){springe(S.daten.heute)};
+
+function auslastung(){var D=S.daten,n=new Date(),jetzt=Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/6e4)+n.getHours()*60+n.getMinutes();
+ var mitZeit=D.termine.filter(spanne),lauf=mitZeit.filter(function(t){var s=spanne(t);return s[0]<=jetzt&&s[1]>jetzt}),next=mitZeit.filter(function(t){return spanne(t)[0]>jetzt}).sort(function(a,b){return spanne(a)[0]-spanne(b)[0]})[0];
+ var mo=plus(D.heute,-wtag(D.heute)),so=plus(mo,6),wo=D.termine.filter(function(t){return t.d>=mo&&t.d<=so}),ko=D.termine.filter(function(t){return t.konflikt&&t.d>=D.heute});
+ var k=$('kacheln');k.textContent='';[['k1','Jetzt im Atelier',lauf.length?lauf.map(function(t){return t.thema||t.wer||'Reserviert'}).join(', '):'Gerade frei',lauf.length?zeit(lauf[0]):''],['k2','Als Nächstes',next?next.thema||next.wer||'Reserviert':'Nichts geplant',next?WT[wtag(next.d)]+', '+kurz(next.d)+' '+zeit(next):''],['k3','Diese Woche',wo.length+(wo.length===1?' Termin':' Termine'),std(stunden(wo))+' belegt'],['k4'+(ko.length?' warn':''),'Überschneidungen',ko.length?ko.length+' Termine':'Keine',ko.length?'Nächste am '+kurz(ko.map(function(t){return t.d}).sort()[0]):'']].forEach(function(x){var e=el('div','kachel '+x[0]),p=el('p','',x[2]);p.append(el('small','',x[3]));e.append(el('h3','',x[1]),p);k.append(e)});
+ var T=$('karte');T.textContent='';var h=el('thead'),r=el('tr');r.append(el('th'));for(var i=1;i<=31;i++)r.append(el('th','',i));h.append(r);T.append(h);var b=el('tbody');
+ for(var m=D.start.slice(0,7);m<=D.ende.slice(0,7);m=mplus(m,1)){r=el('tr');r.append(el('th','',mtitel(m)));for(i=1;i<=31;i++){var c=el('td'),d=m+'-'+z2(i);if(iso(dat(d))===d&&d>=D.start&&d<=D.ende){var s=stunden(S.jeTag[d]||[]),q=el('button',d===D.heute?'h':'',s?Math.max(1,Math.round(s)):'');q.style.background=s>=10?'#2E6171':s>=6?'#6FB3AF':s>=3?'#A5D3CF':s>0?'#D9EDEB':'#fff';if(s>=10)q.style.color='#fff';q.setAttribute('aria-label',kurz(d)+' '+(s?std(s)+' belegt':'frei'));q.title=q.getAttribute('aria-label');q.onclick=springe.bind(null,d);c.append(q)}r.append(c)}b.append(r)}T.append(b);statistik()}
+function statistik(){var D=S.daten,m=S.smonat,l=D.termine.filter(function(t){return t.d.slice(0,7)===m});$('smonat').textContent=mtitel(m);$('szur').disabled=m<=D.start.slice(0,7);$('svor').disabled=m>=D.ende.slice(0,7);
+ var a={};l.forEach(function(t){var k=kat(t)[0];(a[k]=a[k]||[]).push(t)});balken('akt',Object.keys(a).map(function(k){return [k,a[k].reduce(function(s,t){return s+stunden([t])},0)]}).filter(function(x){return x[1]}).sort(function(x,y){return y[1]-x[1]}));
+ balken('wt',WT.map(function(w,i){return [w,stunden(l.filter(function(t){return wtag(t.d)===i}))]}))}
+function balken(id,l){var z=$(id),mx=Math.max.apply(null,l.map(function(x){return x[1]}).concat([1]));z.textContent='';if(!l.length)z.append(el('p','','Keine Termine in diesem Monat.'));l.forEach(function(x){var r=el('div','zeile'),w=el('div');w.style.width=x[1]/mx*100+'%';r.append(el('span','',x[0]),w,el('span','',std(x[1])));z.append(r)})}
+laden();
+</script></body></html>
+

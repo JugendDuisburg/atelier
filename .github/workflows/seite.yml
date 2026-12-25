@@ -1,0 +1,24 @@
+name: Kalenderseite aktualisieren
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  seite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Seite aus dem Atelier-Konto holen
+        run: |
+          curl -fsSL -d '["webSeite",[]]' "$QUELLE" | jq -er .v > index.html
+          grep -q '<title>Jugendraum Atelier</title>' index.html
+          grep -q '</html>' index.html
+          sha256sum index.html
+        env:
+          QUELLE: https://script.google.com/macros/s/AKfycbws_NAU22yMBzKOgsGMln6zKcol-FqXlf9XPNCMmHA_KIQ3uQS7uBlLd8agYu77aLVswA/exec
+      - name: Speichern
+        run: |
+          git config user.name "Atelier"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git diff --cached --quiet || git commit -m "Kalenderseite aktualisiert"
+          git push
